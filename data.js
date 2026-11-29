@@ -1,12 +1,12 @@
 window.__DATA__ = {
   "meta": {
-    "lastRun": "2026-11-28 07:32 IDT",
-    "nav": 7269.1,
+    "lastRun": "2026-11-29 07:32 IDT",
+    "nav": 7266.14,
     "source": "IBKR + public X",
     "cash": -3598.74,
-    "equity": 7269.1,
-    "generatedAt": "2026-11-28T04:32:00Z",
-    "generatedAtHuman": "2026-11-28 07:32 IDT",
+    "equity": 7266.14,
+    "generatedAt": "2026-11-29T04:32:00Z",
+    "generatedAtHuman": "2026-11-29 07:32 IDT",
     "grossPositions": 10901.29,
     "unrealized": -1744.05,
     "positionsCount": 14
@@ -16,11 +16,11 @@ window.__DATA__ = {
       "symbol": "HOOD",
       "qty": 24.0,
       "avg": 86.9104,
-      "last": 68.19,
+      "last": 68.1861,
       "upnl": -449.38,
-      "upnlPct": -21.54,
-      "cost": 2085.85,
       "mv": 1636.47,
+      "cost": 2085.85,
+      "upnlPct": -21.54,
       "chg": 0,
       "peter": null
     },
@@ -30,9 +30,9 @@ window.__DATA__ = {
       "avg": 132.7707,
       "last": 107.64,
       "upnl": -339.27,
-      "upnlPct": -18.93,
-      "cost": 1792.4,
       "mv": 1453.14,
+      "cost": 1792.4,
+      "upnlPct": -18.93,
       "chg": 0,
       "peter": {
         "sum": "New Bitcoin bull cycle \u2014 this weekend was the buy. Trade via $COIN among others.",
@@ -46,9 +46,9 @@ window.__DATA__ = {
       "avg": 171.8257,
       "last": 149.8,
       "upnl": -198.23,
-      "upnlPct": -12.82,
-      "cost": 1546.43,
       "mv": 1348.2,
+      "cost": 1546.43,
+      "upnlPct": -12.82,
       "chg": 0,
       "peter": {
         "sum": "Monthly SM Band support still holding; still expecting recovery. If band closes month red, will change outlook. LT (12m+) still great buy.",
@@ -60,11 +60,11 @@ window.__DATA__ = {
       "symbol": "UBER",
       "qty": 19.0,
       "avg": 66.8906,
-      "last": 66.8,
+      "last": 66.8004,
       "upnl": -1.71,
-      "upnlPct": -0.13,
-      "cost": 1270.92,
       "mv": 1269.21,
+      "cost": 1270.92,
+      "upnlPct": -0.13,
       "chg": 0,
       "peter": null
     },
@@ -74,9 +74,9 @@ window.__DATA__ = {
       "avg": 316.3325,
       "last": 311.67,
       "upnl": -18.65,
-      "upnlPct": -1.47,
-      "cost": 1265.33,
       "mv": 1246.68,
+      "cost": 1265.33,
+      "upnlPct": -1.47,
       "chg": 0,
       "peter": {
         "sum": "Extremely strong fundamental company at biggest discount in LT system. Monthly SM Band low tested \u2014 bottomed here every time since IPO. Amazing long-term entry zone.",
@@ -90,9 +90,9 @@ window.__DATA__ = {
       "avg": 58.4667,
       "last": 57.48,
       "upnl": -14.8,
-      "upnlPct": -1.69,
-      "cost": 877.0,
       "mv": 862.2,
+      "cost": 877.0,
+      "upnlPct": -1.69,
       "chg": 0,
       "peter": null
     },
@@ -100,11 +100,11 @@ window.__DATA__ = {
       "symbol": "KTOS",
       "qty": 16.0,
       "avg": 43.6018,
-      "last": 30.34,
+      "last": 30.3363,
       "upnl": -212.25,
-      "upnlPct": -30.42,
-      "cost": 697.63,
       "mv": 485.38,
+      "cost": 697.63,
+      "upnlPct": -30.42,
       "chg": 0,
       "peter": null
     },
@@ -114,12 +114,12 @@ window.__DATA__ = {
       "avg": 59.6621,
       "last": 43.72,
       "upnl": -175.36,
-      "upnlPct": -26.72,
-      "cost": 656.28,
       "mv": 480.92,
+      "cost": 656.28,
+      "upnlPct": -26.72,
       "chg": 0,
       "peter": {
-        "sum": "Neoclouds at the strongest long-term buy zone in the system. Deep dive on $CRWV $NBIS $IREN for 18-month technical buy zones.",
+        "sum": "Neoclouds at strongest LT buy zone. Deep dive on $CRWV $NBIS $IREN for 18-month technical setups.",
         "url": "https://x.com/pdicarlotrader/status/2126430362356023682",
         "when": "2026-11-27"
       }
@@ -128,11 +128,11 @@ window.__DATA__ = {
       "symbol": "GOOGL",
       "qty": 2.0,
       "avg": 293.53,
-      "last": 275.95,
+      "last": 275.953,
       "upnl": -35.15,
-      "upnlPct": -5.99,
-      "cost": 587.06,
       "mv": 551.91,
+      "cost": 587.06,
+      "upnlPct": -5.99,
       "chg": 0,
       "peter": null
     },
@@ -142,9 +142,9 @@ window.__DATA__ = {
       "avg": 292.44,
       "last": 276.5,
       "upnl": -31.88,
-      "upnlPct": -5.45,
-      "cost": 584.88,
       "mv": 553.0,
+      "cost": 584.88,
+      "upnlPct": -5.45,
       "chg": 0,
       "peter": null
     },
@@ -154,9 +154,9 @@ window.__DATA__ = {
       "avg": 42.847,
       "last": 39.54,
       "upnl": -39.68,
-      "upnlPct": -7.72,
-      "cost": 514.16,
       "mv": 474.48,
+      "cost": 514.16,
+      "upnlPct": -7.72,
       "chg": 0,
       "peter": null
     },
@@ -166,9 +166,9 @@ window.__DATA__ = {
       "avg": 5.1569,
       "last": 3.86,
       "upnl": -127.1,
-      "upnlPct": -25.15,
-      "cost": 505.38,
       "mv": 378.28,
+      "cost": 505.38,
+      "upnlPct": -25.15,
       "chg": 0,
       "peter": null
     },
@@ -178,9 +178,9 @@ window.__DATA__ = {
       "avg": 38.7073,
       "last": 31.1,
       "upnl": -98.89,
-      "upnlPct": -19.65,
-      "cost": 503.19,
       "mv": 404.3,
+      "cost": 503.19,
+      "upnlPct": -19.65,
       "chg": 0,
       "peter": null
     },
@@ -190,9 +190,9 @@ window.__DATA__ = {
       "avg": 60.295,
       "last": 60.72,
       "upnl": -1.7,
-      "upnlPct": -0.7,
-      "cost": 241.18,
       "mv": -242.88,
+      "cost": 241.18,
+      "upnlPct": -0.7,
       "chg": 0,
       "peter": null
     }
@@ -1793,20 +1793,6 @@ window.__DATA__ = {
       "kind": "buy",
       "sum": "Neoclouds at strongest LT buy zone. Deep dive on $CRWV $NBIS $IREN for 18-month technical setups.",
       "url": "https://x.com/pdicarlotrader/status/2126430362356023682"
-    },
-    {
-      "date": "2026-11-25",
-      "sym": "ARM",
-      "kind": "buy",
-      "sum": "Bottom looks in. Strongest LT support, Monthly SM Band green testing lowest discount + VP support. Amazing spot for 12-24m hold.",
-      "url": "https://x.com/pdicarlotrader/status/2125695651186933895"
-    },
-    {
-      "date": "2026-11-25",
-      "sym": "BE",
-      "kind": "watch",
-      "sum": "Long-term $BE bulls: make or break. Monthly SM Band tested (strongest support, 80% bounce hist). If fundamentals believed, $150 no brainer; else possible $40.",
-      "url": "https://x.com/pdicarlotrader/status/2125696598542000326"
     }
   ]
 };
