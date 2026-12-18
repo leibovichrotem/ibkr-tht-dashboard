@@ -385,6 +385,15 @@
       if (!prev || (String(t.date||'') > String(prev.date||''))) byId[id] = t;
     });
     const closed = Object.values(byId).sort((a,b) => (a.date<b.date?1:a.date>b.date?-1:0));
+    // Ensure every row has a usable pct (closed[] from data.js has no pct field).
+    closed.forEach(t => {
+      if (t.pct != null && Math.abs(Number(t.pct)) > 1e-9) return;
+      const pnl = Number(t.pnl) || 0;
+      const qty = Number(t.qty) || 0;
+      const exit = Number(t.exit) || 0;
+      const costD = (exit * qty) - pnl;
+      t.pct = (Math.abs(costD) > 1e-9) ? (pnl / costD * 100) : 0;
+    });
     const fillsMax = fills.reduce((m,f) => String(f.date||'') > m ? String(f.date||'') : m, '');
     const closedMax = fromClosed.reduce((m,t) => String(t.date||'') > m ? String(t.date||'') : m, '');
     window.__fillsLag = (fillsMax && closedMax && fillsMax < closedMax);
