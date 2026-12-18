@@ -166,7 +166,7 @@
               <th>Instrument</th>
               <th class="text-right">Last</th>
               <th class="text-right">Chg%</th>
-              <th class="text-right">Unrealized P&amp;L</th>
+              <th class="text-right">Unrealized P&L</th>
               <th class="text-right">Unrealized %</th>
               <th class="text-right">Cost Basis</th>
               <th class="text-right">Positions</th>
@@ -260,7 +260,7 @@
               <td class="num text-right" id="perf-p-all">—</td>
             </tr>
             <tr class="bg-slate-800/40">
-              <td class="font-medium text-slate-300">S&amp;P 500 (SPY)</td>
+              <td class="font-medium text-slate-300">S&P 500 (SPY)</td>
               <td class="num text-right" id="perf-s-1m">—</td>
               <td class="num text-right" id="perf-s-mtd">—</td>
               <td class="num text-right" id="perf-s-ytd">—</td>
@@ -274,87 +274,94 @@
 
       <!-- Cumulative return % Portfolio vs SPY -->
       <div class="card p-4 kpi-card">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <div>
-            <span class="tip-host"><h3 class="text-sm font-semibold text-white">Cumulative Return %</h3><div class="kpi-tip">Portfolio line is IBKR cps x 100 for every day since the account opened. SPY is the close-to-close price return aligned to those dates and rebased to 0 on the first day. Same series as the table, not a NAV chart.</div></span>
-            <p class="text-xs text-slate-500">IBKR TWR vs SPY · same dates, rebased to 0</p>
-          </div>
+        <span class="tip-host"><h2 class="font-semibold text-white mb-1">Cumulative Return %</h2><div class="kpi-tip">Portfolio line is IBKR cps x 100 for every day since the account opened. SPY is the close-to-close price return aligned to those dates and rebased to 0 on the first day. Same series as the table, not a NAV chart.</div></span>
+        <p class="text-xs text-slate-500 mb-3">IBKR TWR vs SPY · same dates, rebased to 0</p>
+        <div class="flex flex-wrap gap-2 mb-3" id="range-btns">
+          <button class="range-btn" data-range="1m">1M</button>
+          <button class="range-btn" data-range="3m">3M</button>
+          <button class="range-btn" data-range="ytd">YTD</button>
+          <button class="range-btn active" data-range="all">All</button>
         </div>
-        <div style="height:260px"><canvas id="chartEquity"></canvas></div>
+        <div style="height:280px; position:relative;">
+          <canvas id="chartEquity"></canvas>
+        </div>
       </div>
 
-      <!-- Allocation -->
+      <!-- Holdings allocation -->
       <div class="card p-4">
-        <div class="mb-3">
-          <span class="tip-host"><h3 class="text-sm font-semibold text-white tracking-wide uppercase">Holdings allocation</h3><div class="kpi-tip">Slice size is position market value. Percent is share of gross holdings, not percent of NAV. Margin can make NAV smaller than gross holdings.</div></span>
-          <p class="text-xs text-slate-500">Market value of each open position. Share of gross holdings, not of NAV · percentage shown</p>
-        </div>
+        <h2 class="font-semibold text-white mb-1">Holdings allocation</h2>
+        <p class="text-xs text-slate-500 mb-3">Market value of each open position. Share of gross holdings, not of NAV · percentage shown</p>
         <div class="alloc-grid">
-          <div class="relative mx-auto" style="width:240px;height:240px">
+          <div style="position:relative; height:240px;">
             <canvas id="pieHoldings"></canvas>
-            <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none">
-              <div id="pv-comb" style="font-family:ui-monospace,monospace;font-size:1.25rem;font-weight:600;color:#f1f5f9;line-height:1">—</div>
-              <div style="font-family:ui-monospace,monospace;font-size:0.58rem;color:#64748b;margin-top:4px;letter-spacing:0.06em">total</div>
+            <div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; pointer-events:none;">
+              <div style="text-align:center;">
+                <div id="pv-comb" style="font-size:1.1rem; font-weight:650; color:#f1f5f9;">—</div>
+                <div style="font-size:0.65rem; color:#64748b; text-transform:uppercase; letter-spacing:0.05em;">total</div>
+              </div>
             </div>
           </div>
-          <div id="leg-comb" style="display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;max-height:none;overflow:visible"></div>
+          <div id="leg-comb" style="display:grid; grid-template-columns:1fr 1fr; gap:6px 16px; align-content:center;"></div>
         </div>
       </div>
 
-      <!-- Sector map -->
+      <!-- Exposure breakdowns -->
       <div class="card p-4">
-        <div class="mb-3">
-          <span class="tip-host"><h3 class="text-sm font-semibold text-white">Exposure breakdowns</h3><div class="kpi-tip">Bar length is position market value, grouped by a static sector map. Hover a bar for the tickers. A name not in the map is Other.</div></span>
-          <p class="text-xs text-slate-500">Sector · % of position market value · hover for tickers</p>
-        </div>
-        <div class="relative" style="height:260px">
+        <h2 class="font-semibold text-white mb-1">Exposure breakdowns</h2>
+        <p class="text-xs text-slate-500 mb-3">Sector · % of position market value · hover for tickers</p>
+        <div style="height:220px; position:relative;">
           <canvas id="chartExposure"></canvas>
         </div>
       </div>
     </div>
-
-    <footer class="text-center text-slate-500 text-xs py-4">
-      Generated by Grok · ibkr-trade-tracker · THT Bull Cycle · Not financial advice<br>
-      Architecture: fills in <code class="text-slate-400">data.js</code> are the source · KPIs, % net liq, and the book check are computed here
-    </footer>
   </div>
 
-  <script src="data.js?v=20261216-0932"></script>
+  <script src="data.js"></script>
   <script>
-    // ——— Data ———
-    const DATA = window.__DATA__;
-    if (!DATA || !DATA.meta) {
-      document.body.innerHTML = '<div style="padding:2rem;color:#f87171">ERROR: data.js missing or corrupt</div>';
-      throw new Error('no data');
-    }
-    const m = DATA.meta;
-    const storedK = DATA.kpis || {};
-    let positions = Array.isArray(DATA.positions) ? DATA.positions.map(p => Object.assign({}, p, { chg: p.chg || 0 })) : [];
+    const DATA = window.__DATA__ || {};
+    const m = DATA.meta || {};
+    const positions = Array.isArray(DATA.positions) ? DATA.positions : [];
     const recs = Array.isArray(DATA.recs) ? DATA.recs : [];
-    const perf = DATA.performance || {};
-    const NET_LIQ = Number(m.nav) || 0;
+    const storedK = DATA.kpis || {};
+    const NET_LIQ = Number(m.nav)||0;
 
-    function round2(n){ return Math.round((Number(n)||0)*100)/100; }
+    function round2(n){ return Math.round(n*100)/100; }
+    function fmtDate(d){
+      if (!d) return '—';
+      const dt = new Date(d + (String(d).length===10?'T12:00:00Z':''));
+      if (isNaN(dt)) return d;
+      return dt.toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric', timeZone:'UTC'});
+    }
+
+    // Header
+    document.getElementById('hdr-cash').textContent = (m.cash!=null ? (m.cash<0?'−$':'$')+Math.abs(Math.round(m.cash)).toLocaleString() : '—');
+    document.getElementById('hdr-nav').textContent = NET_LIQ ? '$'+Math.round(NET_LIQ).toLocaleString() : '—';
+    document.getElementById('hdr-pos').textContent = positions.length;
+    const tipIbkr = document.getElementById('tip-ibkr-time');
+    const ageIbkr = document.getElementById('pill-ibkr-age');
+    if (tipIbkr) tipIbkr.textContent = m.generatedAtHuman || m.lastRun || '—';
+    if (ageIbkr) ageIbkr.textContent = m.generatedAtHuman || '—';
+
+    // Group fills into closed trades (one per sell order). Prefer fills when present.
     function groupFills(fills){
-      const by={};
+      const by = {};
       fills.forEach(f=>{
-        if (String(f.side||'').toUpperCase()!=='SELL') return;
-        if (f.sec && f.sec!=='STK') return;
-        const id=String(f.order_id||f.id||'');
+        if ((f.side||'').toUpperCase()!=='SELL') return;
+        const id = String(f.order_id||f.id||'');
+        if (!id) return;
         if (!by[id]) by[id]=[];
         by[id].push(f);
       });
-      return Object.keys(by).map(id=>{
-        const fs=by[id];
-        const qty=fs.reduce((s,f)=>s+Number(f.qty||0),0);
-        const pnl=fs.reduce((s,f)=>s+Number(f.pnl||0),0);
-        const comm=fs.reduce((s,f)=>s+Number(f.comm||0),0);
-        const proceeds=fs.reduce((s,f)=>s+Number(f.price||0)*Number(f.qty||0),0);
-        const costD=proceeds-pnl;
-        const raw=fs.map(f=>String(f.date||f.time||'')).sort().slice(-1)[0]; const date=/^\d{4}-\d{2}-\d{2}/.test(raw)?raw.slice(0,10):raw;
+      return Object.entries(by).map(([id, fs])=>{
+        const qty = fs.reduce((s,f)=>s+(Number(f.size)||0),0);
+        const proceeds = fs.reduce((s,f)=>s+(Number(f.price)||0)*(Number(f.size)||0),0);
+        const pnl = fs.reduce((s,f)=>s+(Number(f.realized_pnl)||0),0);
+        const comm = fs.reduce((s,f)=>s+(Number(f.commission)||0),0);
+        const date = (fs[0].trade_time||fs[0].date||'').slice(0,10);
+        const costD = proceeds - pnl;
         return {
           date: date,
-          sym: fs[0].sym,
+          sym: fs[0].sym || fs[0].symbol,
           qty: qty,
           exit: qty? proceeds/qty : 0,
           pnl: pnl,
@@ -392,18 +399,21 @@
 
     // Sector map (simple static)
     const SECTOR = {
-      META:'Communication Services', NFLX:'Communication Services', RBLX:'Communication Services',
-      ENPH:'Technology', NOW:'Technology', APP:'Technology', POET:'Technology', CBRS:'Technology', CIFR:'Technology',
-      HOOD:'Financials', MSTR:'Financials',
-      MMM:'Industrials', RKLB:'Industrials', UBER:'Industrials', KTOS:'Industrials',
-      TE:'Energy', CELH:'Consumer Staples', NXT:'Industrials', VST:'Utilities'
+      NVDA:'Semiconductors', AVGO:'Semiconductors', MU:'Semiconductors', QCOM:'Semiconductors',
+      TSM:'Semiconductors', ASML:'Semiconductors', AMAT:'Semiconductors', LRCX:'Semiconductors',
+      AMD:'Semiconductors', INTC:'Semiconductors', SMCI:'Servers / AI infra', DELL:'Servers / AI infra',
+      HOOD:'Fintech', COIN:'Crypto', MSTR:'Crypto', MARA:'Crypto', RIOT:'Crypto', CLSK:'Crypto',
+      TSLA:'Auto / EV', RIVN:'Auto / EV', LCID:'Auto / EV',
+      AAPL:'Tech', MSFT:'Tech', GOOGL:'Tech', AMZN:'Tech', META:'Tech', NFLX:'Tech',
+      PLTR:'Software / AI', SNOW:'Software / AI', CRM:'Software / AI', NOW:'Software / AI',
+      XLF:'Financials', JPM:'Financials', GS:'Financials', BAC:'Financials',
+      SLV:'Commodities', GLD:'Commodities', GDX:'Commodities',
+      SPY:'ETF', QQQ:'ETF', IWM:'ETF',
+      UBER:'Consumer', LYFT:'Consumer',
+      POET:'Photonics', KTOS:'Defense', ASX:'Semiconductors'
     };
 
-    // ——— Header ———
-    document.getElementById('hdr-cash').textContent = '$' + Math.round(m.cash||0).toLocaleString();
-    document.getElementById('hdr-nav').textContent = '$' + Math.round(m.nav||0).toLocaleString();
-    document.getElementById('hdr-pos').textContent = positions.length;
-    const pcl=document.getElementById('pos-count-label'); if(pcl) pcl.textContent=(positions.length)+' holdings';
+    // Unrealized header from derived
     const upnl = derivedUpnl;
     const upEl = document.getElementById('hdr-upnl');
     upEl.textContent = (upnl>=0?'+$':'-$') + Math.abs(Math.round(upnl)).toLocaleString();
@@ -441,17 +451,16 @@
     const exp=sample.length? total/sample.length : null;
     const avgWin=wins.length? gw/wins.length : null;
     const avgLoss=losses.length? gl/losses.length : null;
-    const avgWinPct=wins.length? wins.reduce((s,t)=>s+Number(t.pct||0),0)/wins.length : null;
-    const avgLossPct=losses.length? losses.reduce((s,t)=>s+Number(t.pct||0),0)/losses.length : null;
-    document.getElementById('kpi-n').textContent = sample.length;
+    const avgWinPct=wins.length? wins.reduce((s,t)=>s+(Number(t.pct)||0),0)/wins.length : null;
+    const avgLossPct=losses.length? losses.reduce((s,t)=>s+(Number(t.pct)||0),0)/losses.length : null;
+
+    document.getElementById('kpi-n').textContent = closed.length;
     document.getElementById('kpi-wr').textContent = wr!=null ? wr.toFixed(1)+'%' : '—';
-    document.getElementById('kpi-wl').textContent = wins.length+'W / '+losses.length+'L'+(flats.length?(' / '+flats.length+' even'):'');
-    const pfEl=document.getElementById('kpi-pf');
-    if (pf==null) pfEl.textContent='—';
-    else { pfEl.textContent=pf.toFixed(2); pfEl.classList.add(pf>=1?'text-pos':'text-neg'); }
-    const tot=document.getElementById('kpi-total');
-    tot.textContent=(total>=0?'+$':'-$')+Math.abs(Math.round(total)).toLocaleString();
-    tot.classList.add(total>=0?'text-pos':'text-neg');
+    document.getElementById('kpi-wl').textContent = decided ? (wins.length+'W / '+losses.length+'L / '+flats.length+' even') : '';
+    document.getElementById('kpi-pf').textContent = pf!=null ? pf.toFixed(2) : '—';
+    const totEl=document.getElementById('kpi-total');
+    totEl.textContent = (total>=0?'+$':'–$') + Math.abs(Math.round(total)).toLocaleString();
+    totEl.classList.add(total>=0?'text-pos':'text-neg');
     document.getElementById('kpi-aw').textContent = avgWin!=null ? ('+$'+Math.round(avgWin)) : '—';
     document.getElementById('kpi-awp').textContent = avgWinPct!=null ? ('~+'+avgWinPct.toFixed(1)+'% vs cost') : '';
     document.getElementById('kpi-al').textContent = avgLoss!=null ? ('–$'+Math.round(Math.abs(avgLoss))) : '—';
@@ -474,30 +483,28 @@
     if (mismatch) note+=' · stored KPI cache disagrees — showing the computed figure';
     if (window.__fillsLag) note+=' · fills lag closed (using merged) — automation should replace fills[]';
     document.getElementById('kpi-note').textContent=note;
-    const drift=round2((Number(m.cash)||0)+derivedGross-NET_LIQ);
-    const recon=document.getElementById('recon-line');
-    const ok=Math.abs(drift)<=15;
-    recon.className='text-xs mt-1 '+(ok?'recon-ok':'recon-bad');
-    recon.textContent='Book check: cash '+Math.round(m.cash||0).toLocaleString()+' + positions $'+Math.round(derivedGross).toLocaleString()+' − NAV $'+Math.round(NET_LIQ).toLocaleString()+' = '+(drift>=0?'+':'')+drift.toFixed(2)+(ok?' · within rounding / accruals':' · snapshot gap — a position or cash line may be missing');
-    // kpi-note already set by the browser calculator
-
-    // ——— Helpers ———
-    function fmtDate(s) {
-      if (!s) return '—';
-      // already human e.g. "Aug 20, 2026"
-      if (/[A-Za-z]/.test(s) && !/^\d{4}-/.test(s)) return s;
-      // YYYY-MM-DD
-      const m = String(s).match(/^(\d{4})-(\d{2})-(\d{2})/);
-      if (!m) return s;
-      const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-      return months[parseInt(m[2],10)-1] + ' ' + parseInt(m[3],10) + ', ' + m[1];
+    const drift=round2((Number(m.cash)||0) + derivedGross - NET_LIQ);
+    const reconEl=document.getElementById('recon-line');
+    if (reconEl){
+      const ok = Math.abs(drift)<15;
+      reconEl.className = 'text-xs mt-1 ' + (ok?'recon-ok':'recon-bad');
+      reconEl.textContent = 'Book check: cash '+(m.cash||0)+' + positions $'+derivedGross.toLocaleString()+' – NAV $'+NET_LIQ.toLocaleString()+' = '+(drift>=0?'+':'')+drift.toFixed(2)+(ok?' · ok':' · snapshot gap — a position or cash line may be missing');
     }
 
+    // Logo colors (simple)
     const LOGO = {
-      NFLX:['#e50914','N'], MMM:['#ff0000','3'], ENPH:['#00b4d8','E'], NOW:['#81b5a1','N'],
-      META:['#0866ff','∞'], RKLB:['#64748b','R'], POET:['#7c3aed','P'], HOOD:['#84cc16','H'],
-      UBER:['#000000','U'], APP:['#0a84ff','A'], RBLX:['#e2231a','R'], CELH:['#ff6b00','C'],
-      TE:['#10b981','T'], MSTR:['#f7931a','M'], NXT:['#f59e0b','N']
+      HOOD:['#00c805','H'], COIN:['#0052ff','C'], NVDA:['#76b900','N'], XLF:['#0066cc','X'],
+      KTOS:['#e11d48','K'], GOOGL:['#4285f4','G'], SNOW:['#29b5e8','S'], SLV:['#94a3b8','S'],
+      POET:['#7c3aed','P'], ASX:['#f59e0b','A'], AVGO:['#cc0000','A'], UBER:['#000000','U'],
+      CRWV:['#6366f1','C'], JPM:['#0a3d6b','J'], CELH:['#ff6b00','C'], NFLX:['#e50914','N'],
+      APP:['#00d4aa','A'], VRT:['#1e40af','V'], SKHY:['#0ea5e9','S'], VKTX:['#7c3aed','V'],
+      TE:['#10b981','T'], INTC:['#0071c5','I'], CBRS:['#8b5cf6','C'], ENPH:['#f59e0b','E'],
+      CIFR:['#3b82f6','C'], VST:['#ef4444','V'], ON:['#6366f1','O'], BAC:['#dc2626','B'],
+      RKLB:['#1e293b','R'], CRDO:['#0ea5e9','C'], ORBS:['#8b5cf6','O'], NXT:['#f59e0b','N'],
+      JOBY:['#10b981','J'], CEG:['#3b82f6','C'], RBLX:['#e11d48','R'], MMM:['#dc2626','M'],
+      META:['#1877f2','M'], TSLA:['#cc0000','T'], AEHR:['#7c3aed','A'], HNST:['#f472b6','H'],
+      ZETA:['#6366f1','Z'], BKNG:['#003580','B'], SPCX:['#0ea5e9','S'], NOW:['#10b981','N'],
+      MSTR:['#f7931a','M'], GS:['#0066b3','G']
     };
     function badge(sym){
       const L=LOGO[sym]||['#475569',(sym||'?')[0]];
@@ -545,9 +552,10 @@
       const src=t.source==='ibkr_fifo'?'ibkr_fifo':(t.source==='estimated'?'estimated':'unlabeled');
       const srcCls=src==='ibkr_fifo'?'src-fifo':'src-est';
       const tr=document.createElement('tr');
+      const sym = t.sym || t.symbol || '—';
       tr.innerHTML =
         '<td class="text-slate-400">'+fmtDate(t.date)+'</td>'+
-        '<td><div class="flex items-center gap-2">'+badge(t.sym)+'<span class="font-medium">'+t.sym+'</span></div></td>'+
+        '<td><div class="flex items-center gap-2">'+badge(sym)+'<span class="font-medium">'+sym+'</span></div></td>'+
         '<td class="num text-right">'+t.qty+'</td>'+
         '<td class="num text-right">$'+(Number(t.exit)||0).toFixed(2)+'</td>'+
         '<td class="num text-right '+cls+'">'+(pnl>=0?'+':'')+Math.round(pnl)+'</td>'+
@@ -648,152 +656,110 @@
       el.classList.add(val >= 0 ? 'text-emerald-400' : 'text-red-400');
     }
         function twrWindow(dates, cps, start){
-      let i=0;
-      for (let n=0;n<dates.length;n++){ if (dates[n]>=start){ i=n; break; } }
-      const base=i>0?cps[i-1]:0;
-      return (cps[cps.length-1]-base)/(1+base)*100;
+      if (!dates||!cps||!dates.length) return null;
+      let i = dates.findIndex(d => d >= start);
+      if (i < 0) return null;
+      if (i === 0) return cps[cps.length-1]*100;
+      const base = 1 + cps[i-1];
+      const end = 1 + cps[cps.length-1];
+      return (end/base - 1)*100;
     }
-    function spyOnOrBefore(spyMap, d){
-      const keys=Object.keys(spyMap);
-      let v=null;
-      for (let n=0;n<keys.length;n++){ if (keys[n]<=d) v=spyMap[keys[n]]; else break; }
-      return v;
+    function priceWindow(dates, prices, start){
+      if (!dates||!prices||!dates.length) return null;
+      let i = dates.findIndex(d => d >= start);
+      if (i < 0) return null;
+      const a = prices[i], b = prices[prices.length-1];
+      if (!a) return null;
+      return (b/a - 1)*100;
     }
-    function spyWindow(spyMap, dates, start){
-      const base=spyOnOrBefore(spyMap, start);
-      const last=spyOnOrBefore(spyMap, dates[dates.length-1]);
-      if (base==null || last==null || !base) return null;
-      return (last/base-1)*100;
-    }
-    const twr=DATA.twr||{};
-    const twrDates=twr.dates||[];
-    const twrCps=twr.cps||[];
-    const spyRaw=DATA.spyCloses||{};
-    const spyMap={};
-    (spyRaw.dates||[]).forEach((d,i)=>{ spyMap[String(d)]=Number(spyRaw.close[i]); });
-    if (twrDates.length && twrCps.length===twrDates.length){
-      const end=twrDates[twrDates.length-1];
-      const monthAgo=String(Number(end)-100);
-      const mtdStart=end.slice(0,6)+'01';
-      const pAll=twrCps[twrCps.length-1]*100;
-      setPerf('perf-p-1m', twrWindow(twrDates, twrCps, monthAgo));
-      setPerf('perf-p-mtd', twrWindow(twrDates, twrCps, mtdStart));
-      setPerf('perf-p-ytd', pAll); setPerf('perf-p-1y', pAll); setPerf('perf-p-all', pAll);
-      setPerf('perf-s-1m', spyWindow(spyMap, twrDates, monthAgo));
-      setPerf('perf-s-mtd', spyWindow(spyMap, twrDates, mtdStart));
-      setPerf('perf-s-ytd', spyWindow(spyMap, twrDates, twrDates[0]));
-      setPerf('perf-s-1y', spyWindow(spyMap, twrDates, twrDates[0]));
-      const note=document.getElementById('perf-note');
-      if (note) note.textContent='Computed here from '+twrDates.length+' IBKR TWR points ('+twrDates[0]+'-'+end+'). SPY is price return on those dates. 1 Year equals Since tracked because the account opened in Jun 2026.';
-    }
-    let equityChart = null;
-    (function renderReturnChart() {
-      const labels = twrDates.map(d=>d.slice(4,6)+'/'+d.slice(6,8));
-      const port = twrCps.map(x=>Number(x)*100);
-      const base=spyOnOrBefore(spyMap, twrDates[0]||'');
-      const spy = twrDates.map(d=>{
-        const px=spyOnOrBefore(spyMap, d);
-        return (base && px!=null) ? (px/base-1)*100 : null;
-      });
+    (function fillPerf(){
+      const perf = DATA.performance || {};
+      const port = perf.portfolio || {};
+      const spy = perf.spy || {};
+      const dates = port.dates || [];
+      const cps = port.cps || [];
+      const spyPrices = spy.prices || [];
+      if (!dates.length || !cps.length) return;
+      const last = dates[dates.length-1];
+      const y = last.slice(0,4);
+      function addMonths(yyyymmdd, n){
+        const d = new Date(yyyymmdd.slice(0,4)+'-'+yyyymmdd.slice(4,6)+'-'+yyyymmdd.slice(6,8)+'T12:00:00Z');
+        d.setUTCMonth(d.getUTCMonth()+n);
+        return d.toISOString().slice(0,10).replace(/-/g,'');
+      }
+      setPerf('perf-p-1m', twrWindow(dates, cps, addMonths(last, -1)));
+      setPerf('perf-p-mtd', twrWindow(dates, cps, y+last.slice(4,6)+'01'));
+      setPerf('perf-p-ytd', twrWindow(dates, cps, y+'0101'));
+      setPerf('perf-p-1y', twrWindow(dates, cps, addMonths(last, -12)));
+      setPerf('perf-p-all', cps[cps.length-1]*100);
+      setPerf('perf-s-1m', priceWindow(dates, spyPrices, addMonths(last, -1)));
+      setPerf('perf-s-mtd', priceWindow(dates, spyPrices, y+last.slice(4,6)+'01'));
+      setPerf('perf-s-ytd', priceWindow(dates, spyPrices, y+'0101'));
+      setPerf('perf-s-1y', priceWindow(dates, spyPrices, addMonths(last, -12)));
+    })();
+    const eq = DATA.equity || {};
+    const labels = eq.dates || [];
+    const port = (eq.portfolio || []).map(v=> v==null?null:Number(v));
+    const spy = (eq.spy || []).map(v=> v==null?null:Number(v));
+    let equityChart;
+    function renderEquity(range){
+      let start=0;
+      if (range==='1m') start=Math.max(0, labels.length-22);
+      else if (range==='3m') start=Math.max(0, labels.length-66);
+      else if (range==='ytd'){
+        const y = new Date().getFullYear();
+        start = labels.findIndex(d=>String(d).startsWith(String(y)));
+        if (start<0) start=0;
+      }
+      const lab=labels.slice(start);
+      const p=port.slice(start);
+      const s=spy.slice(start);
+      const baseP = p.find(v=>v!=null) || 0;
+      const baseS = s.find(v=>v!=null) || 0;
+      const pRel = p.map(v=> v==null?null: (baseP ? ((1+v/100)/(1+baseP/100)-1)*100 : v));
+      const sRel = s.map(v=> v==null?null: (baseS ? ((1+v/100)/(1+baseS/100)-1)*100 : v));
       const ctx = document.getElementById('chartEquity');
-      if (!ctx || !window.Chart || !labels.length) return;
+      if (!ctx || !window.Chart) return;
       if (equityChart) equityChart.destroy();
       equityChart = new Chart(ctx, {
-        type: 'line',
-        data: {
-          labels,
-          datasets: [
-            {
-              label: 'Portfolio',
-              data: port,
-              borderColor: '#6366f1',
-              backgroundColor: 'transparent',
-              fill: false,
-              tension: 0.25,
-              borderWidth: 2.5,
-              pointRadius: 0,
-              pointHoverRadius: 4
-            },
-            {
-              label: 'S&P 500',
-              data: spy,
-              borderColor: '#94a3b8',
-              backgroundColor: 'transparent',
-              fill: false,
-              tension: 0.25,
-              borderWidth: 2,
-              pointRadius: 0,
-              pointHoverRadius: 4
-            }
+        type:'line',
+        data:{
+          labels:lab,
+          datasets:[
+            { label:'Portfolio (TWR %)', data:pRel, borderColor:'#38bdf8', backgroundColor:'rgba(56,189,248,0.08)', tension:0.2, pointRadius:0, borderWidth:2, fill:true },
+            { label:'SPY %', data:sRel, borderColor:'#94a3b8', backgroundColor:'transparent', tension:0.2, pointRadius:0, borderWidth:1.5, borderDash:[4,3] }
           ]
         },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          interaction: { mode: 'index', intersect: false },
-          plugins: {
-            legend: { display: true, labels: { color: '#94a3b8', boxWidth: 12 } },
-            tooltip: {
-              callbacks: {
-                label: function(c) {
-                  const v = c.raw;
-                  return c.dataset.label + ': ' + (v >= 0 ? '+' : '') + Number(v).toFixed(2) + '%';
-                }
-              }
-            }
-          },
-          scales: {
-            x: { ticks: { color: '#64748b', maxTicksLimit: 8, font: { size: 10 } }, grid: { color: '#1e293b' } },
-            y: { ticks: { color: '#64748b', font: { size: 10 }, callback: function(v){ return v + '%'; } }, grid: { color: '#1e293b' } }
+        options:{
+          responsive:true, maintainAspectRatio:false,
+          interaction:{ mode:'index', intersect:false },
+          plugins:{ legend:{ labels:{ color:'#94a3b8', font:{size:11} } } },
+          scales:{
+            x:{ ticks:{ color:'#64748b', maxTicksLimit:8, font:{size:10} }, grid:{ color:'#1e293b' } },
+            y:{ ticks:{ color:'#64748b', callback:v=>v.toFixed(0)+'%' }, grid:{ color:'#1e293b' } }
           }
         }
       });
-    })();
-
-    // ——— IBKR sync pill// ——— IBKR sync pill from meta.generatedAt ———
-    function updateIbkrSyncPill(){
-      const tip=document.getElementById('tip-ibkr-time');
-      const ageEl=document.getElementById('pill-ibkr-age');
-      const dot=document.getElementById('dot-ibkr');
-      const raw=m.generatedAt||m.generatedAtHuman||'';
-      let ts=Date.parse(raw);
-      if (!ts && m.generatedAtHuman){
-        // try parse "2026-08-20 22:40 IDT"
-        const m2=m.generatedAtHuman.match(/(\d{4})-(\d{2})-(\d{2})\s+(\d{1,2}):(\d{2})/);
-        if (m2) ts=Date.parse(m2[1]+'-'+m2[2]+'-'+m2[3]+'T'+m2[4].padStart(2,'0')+':'+m2[5]+':00+03:00');
-      }
-      if (!ts){ if(tip) tip.textContent=raw||'—'; if(ageEl) ageEl.textContent='—'; return; }
-      const mins=Math.max(0, Math.round((Date.now()-ts)/60000));
-      const d=new Date(ts);
-      const timeStr=d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
-      const today=new Date();
-      const yesterday=new Date(today); yesterday.setDate(today.getDate()-1);
-      const dayLabel=d.toDateString()===today.toDateString()?'Today':(d.toDateString()===yesterday.toDateString()?'Yesterday':d.toLocaleDateString([],{month:'short',day:'numeric'}));
-      const human=dayLabel+' · '+timeStr;
-      const age=mins<1?'just now':(mins<60?mins+'m ago':(mins<1440?Math.floor(mins/60)+'h ago':Math.floor(mins/1440)+'d ago'));
-      if (tip) tip.textContent=human+' ('+age+')';
-      if (ageEl) ageEl.textContent=age;
-      if (dot){
-        dot.classList.remove('ok','warn','err','pulse');
-        if (mins<=70) dot.classList.add('ok');
-        else if (mins<=180) dot.classList.add('warn');
-        else dot.classList.add('err');
-      }
     }
-    updateIbkrSyncPill();
-    setInterval(updateIbkrSyncPill, 30000);
+    document.querySelectorAll('.range-btn').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        document.querySelectorAll('.range-btn').forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        renderEquity(btn.dataset.range);
+      });
+    });
+    renderEquity('all');
 
-    // ——— Finnhub live quotes ———
-    const FINNHUB_KEY = 'd7jp97pr01qnk4ocbd20d7jp97pr01qnk4ocbd2g';
+    // Finnhub live quotes (optional, browser-side)
+    const FINNHUB_KEY = ''; // set if you have a key; otherwise quotes stay at snapshot
     async function fetchFinnhubQuote(sym){
+      if (!FINNHUB_KEY) return null;
       try{
         const r=await fetch('https://finnhub.io/api/v1/quote?symbol='+encodeURIComponent(sym)+'&token='+FINNHUB_KEY);
         if (!r.ok) return null;
-        const d=await r.json();
-        if (d.c==null||d.c<=0) return null;
-        const last=d.c, prev=d.pc>0?d.pc:last;
-        const chg=d.dp!=null?d.dp:((last-prev)/prev)*100;
-        return { last, chg };
+        const q=await r.json();
+        if (!q || q.c==null) return null;
+        return { last:q.c, chg:q.dp||0 };
       }catch(e){ return null; }
     }
     async function refreshLiveQuotes(){
